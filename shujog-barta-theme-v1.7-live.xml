@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  সুযোগ বার্তা (Shujog Barta) — Blogger Theme v1.3
+  সুযোগ বার্তা (Shujog Barta) — Blogger Theme v1.7
   ব্যবহার: Blogger Dashboard > Theme > Customize > Edit HTML >
            এই ফাইলের পুরো কনটেন্ট paste করে Save।
   ⚠️ Save-এর আগে পুরনো theme-এর Backup নাও (Theme > Backup)।
@@ -29,7 +29,7 @@
   <!-- Open Graph -->
   <meta expr:content='data:blog.pageName ? data:blog.pageName : data:blog.title' property='og:title'/>
   <meta expr:content='data:blog.metaDescription' property='og:description'/>
-  <meta content='article' property='og:type'/>
+  <b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
   <meta expr:content='data:blog.url' property='og:url'/>
   <b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' property='og:image'/></b:if>
   <meta content='summary_large_image' name='twitter:card'/>
@@ -39,11 +39,19 @@
   <script type='application/ld+json'>
   {"@context":"https://schema.org","@type":"NewsArticle",
    "headline":"<data:blog.pageName/>",
-   "datePublished":"<data:blog.postImageThumbnailUrl/>",
-   "author":{"@type":"Organization","name":"সুযোগ বার্তা"},
-   "publisher":{"@type":"Organization","name":"সুযোগ বার্তা"}}
+   "image":"<data:blog.postImageUrl/>",
+   "author":{"@type":"Organization","name":"সুযোগ বার্তা","url":"<data:blog.homepageUrl/>"},
+   "publisher":{"@type":"Organization","name":"সুযোগ বার্তা"},"mainEntityOfPage":{"@type":"WebPage","@id":"<data:blog.url/>"}}
   </script>
   </b:if>
+    <b:if cond='data:blog.url == data:blog.homepageUrl'>
+      <script type='application/ld+json'>
+        {"@context":"https://schema.org","@type":"Organization","name":"<data:blog.title/>","url":"<data:blog.homepageUrl/>"}
+      </script>
+      <script type='application/ld+json'>
+        {"@context":"https://schema.org","@type":"WebSite","name":"<data:blog.title/>","url":"<data:blog.homepageUrl/>","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"<data:blog.homepageUrl/>search?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+      </script>
+    </b:if>
 
   <!-- Bengali font -->
   <link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
@@ -79,6 +87,22 @@
     html[data-theme='dark'] .post-badge{background:#223528;color:#9fd8b4}
     html[data-theme='dark'] .sb-newsletter{background:#1d2b20;border-color:#2b3a30}
     html[data-theme='dark'] .sb-newsletter input{background:#0f1712;color:var(--sb-ink);border-color:var(--sb-line)}
+    html[data-theme='dark'] .post-body [style*='rgb(238, 247, 241)'],html[data-theme='dark'] .post-body [style*='#eef7f1']{background-color:#1d2b20!important;color:#e8f0ea!important}
+    html[data-theme='dark'] .post-body [style*='rgb(255, 247, 230)'],html[data-theme='dark'] .post-body [style*='#fff7e6']{background-color:#2e2716!important;color:#f3e5c3!important}
+    html[data-theme='dark'] .post-body [style*='color: #0a7d42'],html[data-theme='dark'] .post-body [style*='color:#0a7d42']{color:#4ade80!important}
+    html[data-theme='dark'] .post-body [style*='color: #b91c1c'],html[data-theme='dark'] .post-body [style*='color:#b91c1c']{color:#f87171!important}
+    html[data-theme='dark'] .post-body table td,html[data-theme='dark'] .post-body table th{border-color:#2b3a30}
+
+    /* ===== v1.7: Dark-mode readability for inline-styled post content ===== */
+    html[data-theme='dark'] .post-body table td,html[data-theme='dark'] .post-body table th{background-color:#182219!important;color:#e8f0ea!important;border-color:#2b3a30!important}
+    html[data-theme='dark'] .post-body table tr[style*="10, 125, 66"] td{background-color:#0a7d42!important;color:#fff!important}
+    html[data-theme='dark'] .post-body table tr[style*="238, 247, 241"] td{background-color:#223528!important;color:#e8f0ea!important}
+  html[data-theme='dark'] .post-body div[style*="238, 247, 241"]{background-color:#1d2b20!important}
+    html[data-theme='dark'] .post-body p[style*="255, 247, 230"]{background-color:#2b2416!important;color:#f5e6c8!important}
+    html[data-theme='dark'] .post-body h2,html[data-theme='dark'] .post-body a:not([style*="color"]){color:#7ddba3!important}
+    html[data-theme='dark'] .post-body div[style*="background"]{background-color:#1d2b20!important}
+    html[data-theme='dark'] .post-body p[style*="background"]{background-color:#2b2416!important;color:#f5e6c8!important}
+    html[data-theme='dark'] .post-body [style*="b91c1c"],html[data-theme='dark'] .post-body [style*="185, 28, 28"]{color:#ff9d9d!important}
     ::selection{background:var(--sb-green);color:#fff}
     a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
     .sb-header-row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -571,7 +595,7 @@
       var latest=document.getElementById('sb-latest');
       if(latest && grid.querySelectorAll('.post-card').length===0){
         if(hero && hero.style.display!=='none'){ latest.style.display='none'; }
-        else if(latest){ var empty=document.createElement('div'); empty.className='sb-empty'; empty.textContent='এখনো কোনো পোস্ট প্রকাশ হয়নি। শীঘ্রই আসছে ইনশাআল্লাহ।'; latest.appendChild(empty); grid.style.display='none'; }
+        else if(latest){ var empty=document.createElement('div'); empty.className='sb-empty'; var p=location.pathname||''; empty.textContent=p.indexOf('/search/label/')===0?'এই বিষয়ে এখনো কোনো পোস্ট নেই।':p.indexOf('/search')===0?'এই খোঁজে কোনো ফলাফল পাওয়া যায়নি।':'এখনো কোনো পোস্ট প্রকাশ হয়নি। শীঘ্রই আসছে ইনশাআল্লাহ।'; latest.appendChild(empty); grid.style.display='none';}
       }
     })();
 
