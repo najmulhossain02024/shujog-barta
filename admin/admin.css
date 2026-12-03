@@ -1,0 +1,13 @@
+/* সুযোগ বার্তা — Admin Panel */
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,'Hind Siliguri',sans-serif;background:#f4f6f5;color:#17201b}
+header{background:#0a7d42;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #e3e8e5;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#eef7f1;border-radius:10px;padding:14px;text-align:center}.stat b{font-size:26px;display:block;color:#0a7d42}
+input,textarea,select{width:100%;padding:9px;margin:5px 0 10px;border:1px solid #ccd;border-radius:8px}
+button{background:#0a7d42;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin:2px}
+button.secondary{background:#eef1ef;color:#17201b} button.danger{background:#c0392b}
+nav.tabs button{background:#eef1ef;color:#17201b} nav.tabs button.active{background:#0a7d42;color:#fff}
+.item{border-bottom:1px solid #eef;padding:10px 0}.meta{color:#778;font-size:12px}.hidden{display:none!important}
+label{font-size:13px;font-weight:600;color:#445}
