@@ -1,0 +1,811 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!--
+  ============================================================
+  সুযোগ বার্তা (Shujog Barta) — Blogger Theme v1.3
+  ব্যবহার: Blogger Dashboard > Theme > Customize > Edit HTML >
+           এই ফাইলের পুরো কনটেন্ট paste করে Save।
+  ⚠️ Save-এর আগে পুরনো theme-এর Backup নাও (Theme > Backup)।
+  ⚠️ WORKER_URL ও GA4_ID নিচে CONFIG অংশে বসাও।
+  v1.1-এ নতুন: হোমপেজ Hero (বড় ১টা + পাশে ৩-৪টা পোস্ট),
+  লেবেল অনুযায়ী ক্যাটাগরি সেকশন (চাকরি/প্রবাস/স্কলারশিপ/টেক/বাজার),
+  রেসপন্সিভ পোস্ট গ্রিড, সম্পূর্ণ মোবাইল-ফ্রেন্ডলি CSS,
+  আর Blogger Layout সাপোর্ট — হেডার/মেনু/সাইডবার/ফুটারে
+  Layout থেকে গ্যাজেট যোগ/বদল করা যাবে, কোড ছোঁয়ার দরকার নেই।
+  Hero ও ক্যাটাগরি সেকশন অটোমেটিক: নতুন পোস্ট দিলেই নিজে নিজে আপডেট হয়।
+  ============================================================
+-->
+<html b:css='false' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- ===== SEO Meta ===== -->
+  <meta expr:content='data:blog.metaDescription' name='description'/>
+  <meta content='index, follow, max-image-preview:large' name='robots'/>
+  <link expr:href='data:blog.url' rel='canonical'/>
+  <!-- Open Graph -->
+  <meta expr:content='data:blog.pageName ? data:blog.pageName : data:blog.title' property='og:title'/>
+  <meta expr:content='data:blog.metaDescription' property='og:description'/>
+  <meta content='article' property='og:type'/>
+  <meta expr:content='data:blog.url' property='og:url'/>
+  <b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' property='og:image'/></b:if>
+  <meta content='summary_large_image' name='twitter:card'/>
+
+  <!-- NewsArticle Schema (post page-এ) -->
+  <b:if cond='data:blog.pageType == "item"'>
+  <script type='application/ld+json'>
+  {"@context":"https://schema.org","@type":"NewsArticle",
+   "headline":"<data:blog.pageName/>",
+   "datePublished":"<data:blog.postImageThumbnailUrl/>",
+   "author":{"@type":"Organization","name":"সুযোগ বার্তা"},
+   "publisher":{"@type":"Organization","name":"সুযোগ বার্তা"}}
+  </script>
+  </b:if>
+
+  <!-- Bengali font -->
+  <link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+
+  <!-- ===== CONFIG: এখানে নিজের মান বসাও ===== -->
+  <script>
+    window.SHUJOG_CONFIG = {
+      WORKER_URL: "https://shujog-barta-api.najmulhossain02024.workers.dev",
+      GA4_ID: "" /* G-XXXXXXXXXX — থাকলে নিচের GA4 script কাজ করবে */
+    };
+  </script>
+  <!-- Google Analytics 4 (GA4_ID বসালে সক্রিয় হবে) -->
+  <script>/*<![CDATA[*/ (function(){try{var t=localStorage.getItem('sb-theme'); if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';} document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})(); /*]]>*/</script>
+  <script>/*<![CDATA[*/ if(window.SHUJOG_CONFIG.GA4_ID){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+window.SHUJOG_CONFIG.GA4_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',window.SHUJOG_CONFIG.GA4_ID);} /*]]>*/</script>
+
+  <b:skin><![CDATA[
+    :root{--sb-green:#0a7d42;--sb-green-dark:#065c30;--sb-red:#b91c1c;--sb-ink:#17201b;--sb-muted:#5f6f66;--sb-line:#e3eae5;--sb-bg:#f5f7f5;--sb-card:#fff;--sb-radius:14px;--sb-shadow:0 2px 10px rgba(16,35,26,.06);--sb-shadow-lg:0 10px 30px rgba(16,35,26,.12)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--sb-bg);color:var(--sb-ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;height:auto}
+    a{color:var(--sb-green);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+
+    /* ===== v1.2: Dark mode, search, professional extras ===== */
+    html[data-theme='dark']{--sb-ink:#e8f0ea;--sb-muted:#a7b8ad;--sb-line:#2b3a30;--sb-bg:#0f1712;--sb-card:#182219;--sb-shadow:0 2px 10px rgba(0,0,0,.35);--sb-shadow-lg:0 10px 30px rgba(0,0,0,.5)}
+    html[data-theme='dark'] nav.main{background:var(--sb-card)}
+    html[data-theme='dark'] nav.main a:hover{background:#223528}
+    html[data-theme='dark'] article.post{background:var(--sb-card)}
+    html[data-theme='dark'] .sb-empty{background:var(--sb-card)}
+    html[data-theme='dark'] .post-badge{background:#223528;color:#9fd8b4}
+    html[data-theme='dark'] .sb-newsletter{background:#1d2b20;border-color:#2b3a30}
+    html[data-theme='dark'] .sb-newsletter input{background:#0f1712;color:var(--sb-ink);border-color:var(--sb-line)}
+    ::selection{background:var(--sb-green);color:#fff}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+    .sb-header-row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .sb-header-brand{flex:1 1 260px;min-width:220px}
+    .sb-header-tools{display:flex;align-items:center;gap:10px;flex:1 1 320px;justify-content:flex-end}
+    .sb-search{display:flex;flex:1 1 280px;max-width:420px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+    .sb-search input{flex:1;min-width:0;border:0;padding:11px 16px;font:inherit;font-size:15px;color:#17201b;background:transparent}
+    .sb-search input:focus{outline:none}
+    .sb-search button{border:0;background:var(--sb-red);color:#fff;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+    .sb-theme-toggle{border:2px solid rgba(255,255,255,.85);background:transparent;color:#fff;border-radius:999px;min-width:46px;min-height:46px;font-size:20px;cursor:pointer;line-height:1}
+    .sb-theme-toggle:hover{background:rgba(255,255,255,.15)}
+    #sb-progress{position:fixed;top:0;left:0;height:3px;background:var(--sb-red);width:0;z-index:200}
+    #sb-top-btn{position:fixed;right:16px;bottom:18px;z-index:150;background:var(--sb-green);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:21px;cursor:pointer;box-shadow:var(--sb-shadow-lg);display:none}
+    .sb-share{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;padding-top:16px;border-top:1px solid var(--sb-line)}
+    .sb-share a,.sb-share button{border:1px solid var(--sb-line);background:var(--sb-card);color:var(--sb-ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+    .sb-share a:hover,.sb-share button:hover{text-decoration:none;border-color:var(--sb-green);color:var(--sb-green)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.post-card{transition:none}}
+    @media print{#sb-top-btn,#sb-progress,.sb-header-tools,nav.main,.ticker,footer.site,.sb-share{display:none!important}article.post{box-shadow:none;border:0}}
+    /* ===== Header ===== */
+    header.site{background:linear-gradient(135deg,var(--sb-green) 0%,var(--sb-green-dark) 100%);color:#fff;padding:20px 0 16px}
+    header.site .logo{font-size:32px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:.2px}
+    header.site .logo:hover{text-decoration:none}
+    header.site .tagline{opacity:.92;font-size:14.5px;margin-top:2px}
+    .header-section{margin-top:8px}
+    .header-section .widget{margin:6px 0}
+    .header-section .widget h2{font-size:16px;margin:0 0 6px;color:#fff}
+
+    /* ===== Breaking ticker ===== */
+    .ticker{background:var(--sb-red);color:#fff;padding:8px 0;font-size:14.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+    /* ===== Nav ===== */
+    nav.main{background:#fff;border-bottom:2px solid var(--sb-green);position:sticky;top:0;z-index:60;box-shadow:0 1px 6px rgba(16,35,26,.06)}
+    nav.main ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    nav.main ul::-webkit-scrollbar{display:none}
+    nav.main a{display:block;padding:12px 15px;color:var(--sb-ink);font-weight:600;white-space:nowrap;border-radius:8px 8px 0 0}
+    nav.main a:hover{background:#eef7f1;text-decoration:none;color:var(--sb-green-dark)}
+
+    /* ===== Layout: content + sidebar ===== */
+    main{padding:22px 0 44px}
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+    .sidebar-section .widget,.below-main-section .widget{background:var(--sb-card);border:1px solid var(--sb-line);border-radius:var(--sb-radius);padding:16px 18px;margin:0 0 18px;box-shadow:var(--sb-shadow)}
+    .sidebar-section .widget h2,.below-main-section .widget h2{font-size:18px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--sb-green);line-height:1.4}
+    .sidebar-section .widget ul,.below-main-section .widget ul{margin:0;padding-left:18px}
+    .top-section .widget{margin:0 0 16px}
+
+    /* ===== Section titles ===== */
+    .sb-section-title{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;line-height:1.35;margin:26px 0 14px;color:var(--sb-ink)}
+    .sb-section-title:before{content:'';width:6px;height:24px;border-radius:3px;background:var(--sb-green);flex:0 0 auto}
+    .sb-section-title a{color:var(--sb-ink)}
+    .sb-section-more{margin-left:auto;font-size:14.5px;font-weight:600}
+
+    /* ===== Hero (homepage only) ===== */
+    .sb-hero{margin:2px 0 8px}
+    .sb-hero-head{margin:0 0 12px}
+    .sb-kicker{display:inline-block;background:var(--sb-red);color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
+    .sb-hero-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+    .sb-hero-main .post-card{height:100%;margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .sb-hero-main .post-card .post-card-media img{height:320px}
+    .sb-hero-main .post-card h2{font-size:27px}
+    .sb-hero-side{display:grid;grid-template-rows:repeat(4,1fr);gap:12px}
+    .sb-hero-side .post-card{margin:0;padding:10px 12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+    .sb-hero-side .post-card .post-card-media img{height:72px;border-radius:9px}
+    .sb-hero-side .post-card .post-card-body{padding:0}
+    .sb-hero-side .post-card h2{font-size:16.5px;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .sb-hero-side .post-card p,.sb-hero-side .post-card .post-readmore{display:none}
+    .sb-hero-side .post-card .post-meta{margin:0}
+
+    /* ===== Post grid + cards ===== */
+    .post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .post-card{background:var(--sb-card);border:1px solid var(--sb-line);border-radius:var(--sb-radius);padding:0 0 14px;margin:0;overflow:hidden;box-shadow:var(--sb-shadow);display:flex;flex-direction:column;transition:box-shadow .18s ease,transform .18s ease}
+    .post-card:hover{box-shadow:var(--sb-shadow-lg);transform:translateY(-2px)}
+    .post-card-media{display:block;line-height:0}
+    .post-card-media img{width:100%;height:180px;object-fit:cover;display:block}
+    .post-card-body{padding:13px 16px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+    .post-card h2{margin:0;font-size:20px;line-height:1.4;font-weight:700}
+    .post-card h2 a{color:var(--sb-ink)}
+    .post-card h2 a:hover{color:var(--sb-green-dark);text-decoration:none}
+    .post-card p{margin:0;color:var(--sb-muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .post-meta{color:#84938a;font-size:13px}
+    .post-badges{display:flex;flex-wrap:wrap;gap:6px}
+    .post-badge{display:inline-block;background:#eef7f1;color:var(--sb-green-dark);font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+    .post-badge:hover{background:#dff0e5;text-decoration:none}
+    .post-readmore{font-weight:700;font-size:15px;margin-top:auto}
+    .sb-empty{background:#fff;border:1px dashed var(--sb-line);border-radius:var(--sb-radius);padding:26px;text-align:center;color:var(--sb-muted)}
+
+    /* ===== Category sections (homepage, JS feed) ===== */
+    .sb-cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .sb-cat-card{background:var(--sb-card);border:1px solid var(--sb-line);border-radius:12px;overflow:hidden;box-shadow:var(--sb-shadow);display:grid;grid-template-columns:128px minmax(0,1fr);color:var(--sb-ink)}
+    .sb-cat-card:hover{text-decoration:none;box-shadow:var(--sb-shadow-lg)}
+    .sb-cat-card img{width:128px;height:100%;min-height:96px;object-fit:cover;display:block;background:#eef2ee}
+    .sb-cat-card-body{padding:11px 14px}
+    .sb-cat-card h3{margin:0 0 4px;font-size:16.5px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .sb-cat-card .post-meta{margin:0}
+
+    /* ===== Single post / page ===== */
+    article.post{background:#fff;border:1px solid var(--sb-line);border-radius:var(--sb-radius);padding:26px 28px;box-shadow:var(--sb-shadow)}
+    article.post h1{font-size:31px;line-height:1.35;margin:0 0 10px;font-weight:800}
+    article.post .post-body{font-size:17px;word-wrap:break-word;overflow-wrap:break-word}
+    article.post .post-body img{border-radius:10px}
+    article.post .post-body table{max-width:100%;display:block;overflow-x:auto;border-collapse:collapse}
+    article.post .post-meta{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--sb-line)}
+    .sb-newsletter{background:#eef7f1;border:1px solid #d7ecdd;border-radius:12px;padding:16px 18px;margin-top:22px}
+    .sb-newsletter form{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .sb-newsletter input{flex:1 1 220px;padding:11px 13px;border:1px solid var(--sb-line);border-radius:9px;font:inherit;font-size:15px}
+    .sb-newsletter button{background:var(--sb-green);color:#fff;border:0;padding:11px 18px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+    .sb-newsletter button:hover{background:var(--sb-green-dark)}
+
+    /* ===== Footer ===== */
+    footer.site{background:#10231a;color:#cfe0d6;padding:34px 0 26px;margin-top:10px}
+    footer.site a{color:#9fd8b4}
+    .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:20px}
+    .footer-grid .widget h2{color:#fff;font-size:18px;margin:0 0 10px}
+    .footer-grid .widget ul{margin:0;padding-left:18px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;font-size:13.5px}
+
+    /* ===== Responsive ===== */
+    @media(max-width:1024px){
+      .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sb-hero-main .post-card .post-card-media img{height:260px}
+      .content-layout{grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+    }
+    @media(max-width:768px){
+      .content-layout{grid-template-columns:minmax(0,1fr)}
+      .sb-hero-layout{grid-template-columns:minmax(0,1fr)}
+      .sb-hero-side{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sb-hero-side .post-card{grid-template-columns:minmax(0,1fr);padding:0 0 10px}
+      .sb-hero-side .post-card .post-card-media img{height:110px;border-radius:0}
+      .sb-hero-side .post-card .post-card-body{padding:8px 12px 0}
+      .sb-cat-grid{grid-template-columns:minmax(0,1fr)}
+      .footer-grid{grid-template-columns:minmax(0,1fr)}
+      header.site .logo{font-size:27px}
+      article.post{padding:20px 17px}
+      article.post h1{font-size:26px}
+      .sb-section-title{font-size:20px}
+    }
+    @media(max-width:480px){
+      body{font-size:15.5px}
+      .post-grid{grid-template-columns:minmax(0,1fr)}
+      .sb-hero-side{grid-template-columns:minmax(0,1fr)}
+      .sb-hero-main .post-card .post-card-media img{height:200px}
+      .sb-hero-main .post-card h2{font-size:22px}
+      .post-card-media img{height:190px}
+      .sb-cat-card{grid-template-columns:104px minmax(0,1fr)}
+      .sb-cat-card img{width:104px}
+      header.site .logo{font-size:24px}
+      header.site .tagline{font-size:13.5px}
+      .sb-header-tools{flex:1 1 100%;justify-content:stretch}
+      .sb-search{max-width:none;flex:1 1 auto}
+      .sb-search button{min-height:46px;padding:0 16px}
+      .sb-theme-toggle{min-width:48px;min-height:48px}
+      nav.main a{min-height:44px}
+      nav.main a{padding:11px 12px;font-size:15px}
+      article.post h1{font-size:23.5px}
+      .wrap{padding:0 12px}
+    }
+
+    /* ===== v1.3: compact header, drawer menu, popular posts, bottom nav, chat ===== */
+    header.site{padding:12px 0 12px}
+    header.site .logo{font-size:24px}
+    header.site .tagline{font-size:12.5px;margin-top:0}
+    .sb-header-row{align-items:center}
+    .sb-header-tools{flex:0 0 auto}
+    .sb-head-actions{display:flex;align-items:center;gap:9px}
+    .sb-menu-btn{border:2px solid rgba(255,255,255,.85);background:transparent;color:#fff;border-radius:999px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;font-size:15px}
+    .sb-menu-btn:hover{background:rgba(255,255,255,.15)}
+    .sb-search-row{margin-top:10px}
+    .sb-search-row .sb-search{max-width:none;width:100%}
+    .sb-drawer-overlay{position:fixed;inset:0;background:rgba(10,20,14,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .2s}
+    .sb-drawer-overlay.open{opacity:1;pointer-events:auto}
+    .sb-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(84vw,320px);background:var(--sb-card);z-index:301;transform:translateX(105%);transition:transform .25s ease;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+    .sb-drawer.open{transform:none}
+    .sb-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--sb-line);font-weight:800;font-size:18px;color:var(--sb-ink)}
+    .sb-drawer-close{border:1px solid var(--sb-line);background:var(--sb-card);color:var(--sb-ink);border-radius:999px;width:40px;height:40px;font-size:17px;cursor:pointer}
+    .sb-drawer nav{overflow:auto;padding:8px 10px}
+    .sb-drawer nav a{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:10px;color:var(--sb-ink);font-weight:600;font-size:16px}
+    .sb-drawer nav a:hover{background:#eef7f1;text-decoration:none}
+    html[data-theme='dark'] .sb-drawer nav a:hover{background:#223528}
+    .sb-drawer .sb-drawer-sec{font-size:12.5px;font-weight:800;color:var(--sb-muted);padding:14px 12px 4px;text-transform:uppercase;letter-spacing:.4px}
+    /* Popular posts: poster + title only */
+    .sb-pop{display:grid;grid-template-columns:86px minmax(0,1fr);gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sb-line);color:var(--sb-ink)}
+    .sb-pop:last-child{border-bottom:0}
+    .sb-pop:hover{text-decoration:none}
+    .sb-pop img{width:86px;height:64px;object-fit:cover;border-radius:9px;display:block;background:#eef2ee}
+    .sb-pop span{font-weight:700;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .sb-pop:hover span{color:var(--sb-green-dark)}
+    /* Footer social */
+    .sb-social{display:flex;gap:10px;margin:4px 0 14px}
+    .sb-social a{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800}
+    .sb-social a:hover{background:var(--sb-green);text-decoration:none}
+    .sb-social a.show{display:inline-flex}
+    /* Mobile bottom nav */
+    .sb-bottomnav{display:none}
+    @media(max-width:768px){
+      .sb-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--sb-card);border-top:1px solid var(--sb-line);box-shadow:0 -4px 18px rgba(0,0,0,.10);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+      .sb-bottomnav a,.sb-bottomnav button{flex:1;background:none;border:0;color:var(--sb-muted);font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;cursor:pointer;text-decoration:none}
+      .sb-bottomnav .sb-bn-ic{font-size:20px;line-height:1.15}
+      .sb-bottomnav a:hover,.sb-bottomnav button:hover{color:var(--sb-green-dark);text-decoration:none}
+      body{padding-bottom:62px}
+      #sb-top-btn{bottom:76px}
+    }
+    /* Chat / support widget */
+    #sb-chat-btn{position:fixed;right:16px;bottom:86px;z-index:260;background:var(--sb-green);color:#fff;border:0;border-radius:999px;width:56px;height:56px;font-size:25px;cursor:pointer;box-shadow:var(--sb-shadow-lg)}
+    @media(min-width:769px){#sb-chat-btn{bottom:24px}}
+    #sb-chat-panel{position:fixed;right:12px;bottom:150px;z-index:261;width:min(93vw,370px);max-height:72dvh;overflow:auto;background:var(--sb-card);color:var(--sb-ink);border:1px solid var(--sb-line);border-radius:16px;box-shadow:var(--sb-shadow-lg);padding:16px;display:none}
+    @media(min-width:769px){#sb-chat-panel{bottom:92px}}
+    #sb-chat-panel.open{display:block}
+    #sb-chat-panel h3{margin:0 0 6px;font-size:18px}
+    #sb-chat-panel input,#sb-chat-panel textarea{width:100%;margin:5px 0;padding:10px;border:1px solid var(--sb-line);border-radius:9px;font:inherit;font-size:15px;background:var(--sb-card);color:var(--sb-ink);box-sizing:border-box}
+    #sb-chat-panel button.sb-send{background:var(--sb-green);color:#fff;border:0;padding:10px 16px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+    .sb-chat-tabs{display:flex;gap:8px;margin:10px 0}
+    .sb-chat-tabs button{flex:1;border:1px solid var(--sb-line);background:var(--sb-card);color:var(--sb-ink);border-radius:999px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
+    .sb-chat-tabs button.active{background:var(--sb-green);color:#fff;border-color:var(--sb-green)}
+    .sb-ticket-item{border:1px solid var(--sb-line);border-radius:10px;padding:9px 11px;margin:7px 0;cursor:pointer}
+    .sb-ticket-item b{font-size:14.5px}
+    .sb-reply{border-left:3px solid var(--sb-line);padding:5px 10px;margin:6px 0;font-size:14.5px}
+    .sb-reply.admin{border-left-color:var(--sb-green);background:#eef7f1;border-radius:0 8px 8px 0}
+    html[data-theme='dark'] .sb-reply.admin{background:#1d2b20}
+    .sb-chat-meta{color:var(--sb-muted);font-size:12.5px}
+    /* Comments */
+    .sb-c{border-top:2px solid var(--sb-line);padding:18px 0 4px;margin-top:24px}
+    .sb-c h3{margin:0 0 8px;font-size:20px}
+    .sb-c input,.sb-c textarea{width:100%;margin:6px 0;padding:11px;border:1px solid var(--sb-line);border-radius:9px;box-sizing:border-box;font:inherit;font-size:15px;background:var(--sb-card);color:var(--sb-ink)}
+    .sb-c button{background:var(--sb-green);color:#fff;border:0;padding:11px 20px;border-radius:9px;cursor:pointer;font:inherit;font-weight:700}
+    .sb-c .sb-item{padding:11px 0;border-bottom:1px solid var(--sb-line)}
+    .sb-c .sb-admin{color:var(--sb-green-dark);font-size:12px;font-weight:800}
+    .sb-c .sb-meta{color:var(--sb-muted);font-size:12px}
+  ]]></b:skin>
+</head>
+<body>
+  <header class='site'><div class='wrap'>
+    <div class='sb-header-row'>
+      <div class='sb-header-brand'>
+        <a class='logo' expr:href='data:blog.homepageUrl'>সুযোগ বার্তা</a>
+        <div class='tagline'>চাকরি · প্রবাস · স্কলারশিপ · ফ্রিল্যান্সিং — সুযোগের সব খবর এক জায়গায়</div>
+      </div>
+      <div class='sb-head-actions'>
+        <button aria-label='ডে / নাইট মোড বদলান' class='sb-theme-toggle' id='sb-theme-toggle' title='ডে / নাইট মোড' type='button'>🌙</button>
+        <button aria-label='সব মেনু খুলুন' class='sb-menu-btn' id='sb-menu-btn' type='button'>☰ মেনু</button>
+      </div>
+    </div>
+    <div class='sb-search-row'>
+      <form action='/search' class='sb-search' method='get' role='search'>
+        <input aria-label='খুঁজুন' id='sb-search-input' name='q' placeholder='চাকরি, স্কলারশিপ, প্রবাস… খুঁজুন' type='text'/>
+        <button type='submit'>খুঁজুন</button>
+      </form>
+    </div>
+    <!-- Layout: Header section — Layout থেকে এখানে Text/HTML/Image গ্যাজেট যোগ করা যাবে -->
+    <b:section class='header-section' id='header-section' maxwidgets='3' showaddelement='yes'/>
+  </div></header>
+
+  <!-- Breaking ticker: text Admin Panel > Site Settings > breaking_text থেকে Worker দিয়ে আসে (JS নিচে) -->
+  <div class='ticker'><div class='wrap'>🔴 <span id='sb-breaking'>সর্বশেষ সুযোগের খবর…</span></div></div>
+
+  <!-- Layout: Nav section — Layout-এ Main Menu (LinkList) গ্যাজেটে লিংক সেট করলে সেই মেনু দেখাবে;
+       লিংক সেট না থাকলে নিচের ডিফল্ট মেনু (sb-default-nav) দেখাবে (JS নিচে) -->
+  <b:section class='nav-section' id='nav-section' maxwidgets='1' showaddelement='yes'>
+    <b:widget id='LinkList1' locked='false' title='Main Menu' type='LinkList' version='2'>
+      <b:includable id='main'>
+        <b:if cond='data:links'>
+          <nav class='main sb-custom-nav'><div class='wrap'><ul>
+            <li><a expr:href='data:blog.homepageUrl'>হোম</a></li>
+            <b:loop values='data:links' var='link'>
+              <li><a expr:href='data:link.target'><data:link.name/></a></li>
+            </b:loop>
+          </ul></div></nav>
+        </b:if>
+      </b:includable>
+    </b:widget>
+  </b:section>
+
+  <nav class='main' id='sb-default-nav'><div class='wrap'><ul>
+    <li><a expr:href='data:blog.homepageUrl'>হোম</a></li>
+    <li><a href='/search/label/চাকরি'>চাকরি</a></li>
+    <li><a href='/search/label/প্রবাস'>প্রবাস</a></li>
+    <li><a href='/search/label/স্কলারশিপ'>স্কলারশিপ</a></li>
+    <li><a href='/search/label/টেক'>টেক ও ফ্রিল্যান্সিং</a></li>
+    <li><a href='/search/label/বাজার'>বাজার</a></li>
+    <li><a href='javascript:void(0)' id='sb-nav-all'>☰ সব মেনু</a></li>
+  </ul></div></nav>
+
+  <!-- Drawer: সব মেনু (মোবাইল + ডেস্কটপ) -->
+  <div class='sb-drawer-overlay' id='sb-drawer-overlay'></div>
+  <aside aria-label='সব মেনু' class='sb-drawer' id='sb-drawer'>
+    <div class='sb-drawer-head'><span>সুযোগ বার্তা</span><button aria-label='মেনু বন্ধ করুন' class='sb-drawer-close' id='sb-drawer-close' type='button'>✕</button></div>
+    <nav>
+      <a expr:href='data:blog.homepageUrl'>🏠 হোম</a>
+      <div class='sb-drawer-sec'>বিষয়</div>
+      <a href='/search/label/চাকরি'>💼 চাকরি</a>
+      <a href='/search/label/প্রবাস'>✈️ প্রবাস</a>
+      <a href='/search/label/স্কলারশিপ'>🎓 স্কলারশিপ</a>
+      <a href='/search/label/টেক'>💻 টেক ও ফ্রিল্যান্সিং</a>
+      <a href='/search/label/বাজার'>🛒 বাজার</a>
+      <div class='sb-drawer-sec'>পেজ</div>
+      <a href='/p/about.html'>ℹ️ আমাদের সম্পর্কে</a>
+      <a href='/p/contact.html'>✉️ যোগাযোগ</a>
+      <a href='/p/privacy-policy.html'>🔒 প্রাইভেসি পলিসি</a>
+    </nav>
+  </aside>
+
+  <main><div class='wrap'>
+    <div class='content-layout'>
+      <div class='content-main'>
+        <!-- Layout: Top section — হোমপেজে Hero-র ঠিক উপরে; Layout থেকে ব্যানার/ঘোষণা গ্যাজেট রাখা যাবে -->
+        <b:section class='top-section' id='top-section' showaddelement='yes'/>
+
+        <b:section id='main-section' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+            <b:includable id='main'>
+              <!-- ===== Static pages (About / Contact / Privacy) — v1.1 FIX =====
+                   v1.0 bug: static_page পেজগুলো list branch-এ পড়ত, তাই data:post.body
+                   render হতো না, শুধু title/snippet card দেখাত। এখন আলাদা branch-এ
+                   পুরো body render হয়। এই branch অবশ্যই list branch-এর আগে থাকবে। -->
+              <b:if cond='data:blog.pageType == "static_page"'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post sb-static-page'>
+                    <h1><data:post.title/></h1>
+                    <div class='post-body'><data:post.body/></div>
+                  </article>
+                </b:loop>
+              </b:if>
+
+              <!-- ===== Listing pages (Homepage / Label / Archive) ===== -->
+              <b:if cond='data:blog.pageType != "item" and data:blog.pageType != "static_page"'>
+
+                <!-- Hero + Category sections: শুধু হোমপেজে -->
+                <b:if cond='data:blog.url == data:blog.homepageUrl'>
+                  <section class='sb-hero' id='sb-hero'>
+                    <div class='sb-hero-head'><span class='sb-kicker'>⭐ আজকের শীর্ষ সুযোগ</span></div>
+                    <div class='sb-hero-layout'>
+                      <div class='sb-hero-main' id='sb-hero-main'></div>
+                      <div class='sb-hero-side' id='sb-hero-side'></div>
+                    </div>
+                  </section>
+
+                  <div id='sb-cat-wrap'>
+                    <section class='sb-cat-section' data-label='চাকরি'>
+                      <h2 class='sb-section-title'><a href='/search/label/চাকরি'>চাকরি</a><a class='sb-section-more' href='/search/label/চাকরি'>সব দেখুন →</a></h2>
+                      <div class='sb-cat-grid'></div>
+                    </section>
+                    <section class='sb-cat-section' data-label='প্রবাস'>
+                      <h2 class='sb-section-title'><a href='/search/label/প্রবাস'>প্রবাস</a><a class='sb-section-more' href='/search/label/প্রবাস'>সব দেখুন →</a></h2>
+                      <div class='sb-cat-grid'></div>
+                    </section>
+                    <section class='sb-cat-section' data-label='স্কলারশিপ'>
+                      <h2 class='sb-section-title'><a href='/search/label/স্কলারশিপ'>স্কলারশিপ</a><a class='sb-section-more' href='/search/label/স্কলারশিপ'>সব দেখুন →</a></h2>
+                      <div class='sb-cat-grid'></div>
+                    </section>
+                    <section class='sb-cat-section' data-label='টেক'>
+                      <h2 class='sb-section-title'><a href='/search/label/টেক'>টেক ও ফ্রিল্যান্সিং</a><a class='sb-section-more' href='/search/label/টেক'>সব দেখুন →</a></h2>
+                      <div class='sb-cat-grid'></div>
+                    </section>
+                    <section class='sb-cat-section' data-label='বাজার'>
+                      <h2 class='sb-section-title'><a href='/search/label/বাজার'>বাজার</a><a class='sb-section-more' href='/search/label/বাজার'>সব দেখুন →</a></h2>
+                      <div class='sb-cat-grid'></div>
+                    </section>
+                  </div>
+                </b:if>
+
+                <!-- Latest / listing post grid -->
+                <section class='sb-latest' id='sb-latest'>
+                  <h2 class='sb-section-title'>সর্বশেষ পোস্ট</h2>
+                  <div class='post-grid' id='sb-post-grid'>
+                    <b:loop values='data:posts' var='post'>
+                      <div class='post-card'>
+                        <b:if cond='data:post.firstImageUrl'><a class='post-card-media' expr:href='data:post.url'><img alt='' expr:src='data:post.firstImageUrl' loading='lazy'/></a></b:if>
+                        <div class='post-card-body'>
+                          <b:if cond='data:post.labels'><div class='post-badges'><b:loop values='data:post.labels' var='label'><a class='post-badge' expr:href='data:label.url'><data:label.name/></a></b:loop></div></b:if>
+                          <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                          <div class='post-meta'><data:post.dateHeader/></div>
+                          <p><data:post.snippet/></p>
+                          <a class='post-readmore' expr:href='data:post.url'>বিস্তারিত পড়ুন →</a>
+                        </div>
+                      </div>
+                    </b:loop>
+                  </div>
+                </section>
+              </b:if>
+
+              <!-- ===== Single post page (item) ===== -->
+              <b:if cond='data:blog.pageType == "item"'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post'>
+                    <h1><data:post.title/></h1>
+                    <div class='post-meta'>প্রকাশ: <data:post.dateHeader/> · সুযোগ বার্তা</div>
+                    <div class='post-body'><data:post.body/></div>
+
+                    <!-- ===== Worker Comments Widget (Blogger default comment-এর বদলে) ===== -->
+                    <div data-post-url='' expr:data-post-id='data:post.id' expr:data-post-url='data:post.url' id='sb-comments'></div>
+
+                    <!-- Newsletter -->
+                    <div class='sb-newsletter'>
+                      <b>📩 নতুন সুযোগের খবর ইমেইলে পাও</b>
+                      <form id='sb-newsletter'><input name='email' placeholder='তোমার ইমেইল' required='required' type='email'/><button type='submit'>সাবস্ক্রাইব</button> <span id='sb-news-msg'></span></form>
+                    </div>
+                  </article>
+                </b:loop>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- Layout: Below-main section — পোস্ট তালিকার নিচে Layout থেকে গ্যাজেট রাখা যাবে -->
+        <b:section class='below-main-section' id='below-main-section' showaddelement='yes'/>
+      </div>
+
+      <!-- Layout: Sidebar section — Popular Posts / Labels / Text ইত্যাদি গ্যাজেট Layout থেকে যোগ/সরানো যাবে -->
+      <aside class='sidebar-wrap'>
+        <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
+          <b:widget id='PopularPosts1' locked='false' title='জনপ্রিয় পোস্ট' type='PopularPosts' version='2'>
+          <b:includable id='main'>
+            <b:if cond='data:posts'>
+              <div class='sb-pop-list'>
+                <b:loop values='data:posts' var='post'>
+                  <a class='sb-pop' expr:href='data:post.url'>
+                    <b:if cond='data:post.featuredImage'><img alt='' expr:src='data:post.featuredImage' loading='lazy'/></b:if>
+                    <span><data:post.title/></span>
+                  </a>
+                </b:loop>
+              </div>
+            </b:if>
+          </b:includable>
+        </b:widget>
+          <b:widget id='Label1' locked='false' title='বিষয়সমূহ' type='Label' version='2'/>
+        </b:section>
+      </aside>
+    </div>
+  </div></main>
+
+  <footer class='site'><div class='wrap'>
+    <!-- Layout: Footer sections — ৩ কলামে Layout থেকে গ্যাজেট রাখা যাবে -->
+    <div class='footer-grid'>
+      <b:section class='footer-section' id='footer-section-1' showaddelement='yes'/>
+      <b:section class='footer-section' id='footer-section-2' showaddelement='yes'/>
+      <b:section class='footer-section' id='footer-section-3' showaddelement='yes'/>
+    </div>
+    <div class='sb-social'>
+      <a aria-label='Facebook' href='#' id='sb-soc-fb' rel='noopener' target='_blank'>f</a>
+      <a aria-label='YouTube' href='#' id='sb-soc-yt' rel='noopener' target='_blank'>▶</a>
+      <a aria-label='Telegram' href='#' id='sb-soc-tg' rel='noopener' target='_blank'>✈</a>
+    </div>
+    <div class='footer-bottom'>
+      <b>সুযোগ বার্তা</b> — যাচাই করা চাকরি, প্রবাস, স্কলারশিপ ও ফ্রিল্যান্সিংয়ের খবর।<br/>
+      <a href='/p/about.html'>আমাদের সম্পর্কে</a> · <a href='/p/contact.html'>যোগাযোগ</a> · <a href='/p/privacy-policy.html'>প্রাইভেসি পলিসি</a>
+      <div style='margin-top:8px'>© সুযোগ বার্তা · সতর্কতা: আমরা আবেদনের জন্য কখনো টাকা নেই না, অফিসিয়াল লিংক থেকেই আবেদন করো।</div>
+    </div>
+  </div></footer>
+
+  <!-- ===== Widgets JS: GitHub-এ হোস্ট করে raw/jsDelivr URL বসাও, অথবা ফাইলের কনটেন্ট inline paste করো ===== -->
+  <!-- <script src="https://cdn.jsdelivr.net/gh/YOUR-USER/shujog-barta@main/widgets/comments.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/gh/YOUR-USER/shujog-barta@main/widgets/support-widget.js"></script> -->
+
+  <script>/*<![CDATA[*/
+    // ===== Layout menu: LinkList গ্যাজেটে লিংক থাকলে ডিফল্ট মেনু লুকাও =====
+    (function(){
+      var custom=document.querySelector('.sb-custom-nav');
+      var def=document.getElementById('sb-default-nav');
+      if(custom && def){ def.style.display='none'; }
+    })();
+
+    // ===== Hero (হোমপেজ): গ্রিডের প্রথম কার্ড বড়, পরের ৪টা পাশে =====
+    (function(){
+      var hero=document.getElementById('sb-hero');
+      var grid=document.getElementById('sb-post-grid');
+      if(!grid){ return; }
+      var cards=Array.prototype.slice.call(grid.querySelectorAll('.post-card'));
+      if(hero){
+        var mainBox=document.getElementById('sb-hero-main');
+        var sideBox=document.getElementById('sb-hero-side');
+        if(cards.length===0){
+          hero.style.display='none';
+        }else{
+          if(mainBox){ mainBox.appendChild(cards[0]); }
+          var sideCount=0;
+          for(var i=1;i<cards.length && i<5;i++){ if(sideBox){ sideBox.appendChild(cards[i]); sideCount++; } }
+          if(sideBox && sideCount===0){ sideBox.style.display='none'; var layout=hero.querySelector('.sb-hero-layout'); if(layout){ layout.style.gridTemplateColumns='1fr'; } }
+          cards=cards.slice(1+sideCount);
+        }
+      }
+      var latest=document.getElementById('sb-latest');
+      if(latest && grid.querySelectorAll('.post-card').length===0){
+        if(hero && hero.style.display!=='none'){ latest.style.display='none'; }
+        else if(latest){ var empty=document.createElement('div'); empty.className='sb-empty'; empty.textContent='এখনো কোনো পোস্ট প্রকাশ হয়নি। শীঘ্রই আসছে ইনশাআল্লাহ।'; latest.appendChild(empty); grid.style.display='none'; }
+      }
+    })();
+
+    // ===== Category sections (হোমপেজ): Blogger JSON feed (JSONP) দিয়ে লেবেল অনুযায়ী পোস্ট =====
+    (function(){
+      var sections=document.querySelectorAll('.sb-cat-section[data-label]');
+      if(!sections.length){ return; }
+      function fmtDate(iso){ var p=(iso||'').slice(0,10).split('-'); return p.length===3 ? (p[2]+'/'+p[1]+'/'+p[0]) : ''; }
+      function thumbOf(entry){
+        if(entry.media$thumbnail && entry.media$thumbnail.url){ return entry.media$thumbnail.url.replace(/\/s[0-9]+(-c)?\//,'/s400/'); }
+        var html=(entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
+        var m=html.match(/<img[^>]+src=["']([^"']+)["']/);
+        return m ? m[1] : '';
+      }
+      function linkOf(entry){
+        var links=entry.link||[];
+        for(var i=0;i<links.length;i++){ if(links[i].rel==='alternate'){ return links[i].href; } }
+        return '#';
+      }
+      window.__sbCatSeq=0;
+      Array.prototype.forEach.call(sections,function(sec){
+        var label=sec.getAttribute('data-label');
+        var gridEl=sec.querySelector('.sb-cat-grid');
+        if(!label || !gridEl){ sec.style.display='none'; return; }
+        var cb='sbCatCb'+(++window.__sbCatSeq)+'_'+Date.now();
+        var done=false;
+        var timer=setTimeout(function(){ if(!done){ sec.style.display='none'; } },9000);
+        window[cb]=function(data){
+          done=true; clearTimeout(timer);
+          try{ delete window[cb]; }catch(e){ window[cb]=undefined; }
+          var entries=(data && data.feed && data.feed.entry) || [];
+          if(!entries.length){ sec.style.display='none'; return; }
+          entries.slice(0,4).forEach(function(entry){
+            var a=document.createElement('a'); a.className='sb-cat-card'; a.href=linkOf(entry);
+            var t=thumbOf(entry);
+            if(t){ var img=document.createElement('img'); img.src=t; img.alt=''; img.loading='lazy'; a.appendChild(img); }
+            var body=document.createElement('div'); body.className='sb-cat-card-body';
+            var h=document.createElement('h3'); h.textContent=(entry.title && entry.title.$t) || '';
+            var meta=document.createElement('div'); meta.className='post-meta'; meta.textContent=fmtDate(entry.published && entry.published.$t);
+            body.appendChild(h); body.appendChild(meta); a.appendChild(body); gridEl.appendChild(a);
+          });
+        };
+        var s=document.createElement('script');
+        s.src='/feeds/posts/default/-/'+encodeURIComponent(label)+'?alt=json-in-script&max-results=4&orderby=published&callback='+cb;
+        s.onerror=function(){ if(!done){ sec.style.display='none'; } };
+        document.body.appendChild(s);
+      });
+    })();
+  /*]]>*/</script>
+
+  <script>/*<![CDATA[*/
+    // Breaking text + newsletter (inline mini-loader; পুরো widget-এর জন্য উপরের script দুটো চালু করো)
+    (function(){var W=(window.SHUJOG_CONFIG||{}).WORKER_URL||''; if(!W || W.indexOf('YOUR-SUBDOMAIN')>-1) return;
+      fetch(W+'/api/settings').then(function(r){return r.json()}).then(function(d){var b=document.getElementById('sb-breaking'); if(b&&d.settings&&d.settings.breaking_text) b.textContent=d.settings.breaking_text; if(d.settings&&d.settings.ga4_id&&!window.SHUJOG_CONFIG.GA4_ID) window.SHUJOG_CONFIG.GA4_ID=d.settings.ga4_id;}).catch(function(){});
+      var f=document.getElementById('sb-newsletter'); if(f) f.addEventListener('submit',function(e){e.preventDefault(); fetch(W+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value})}).then(function(r){return r.json()}).then(function(d){document.getElementById('sb-news-msg').textContent=d.message||d.error||'';});});
+    })();
+  /*]]>*/</script>
+  <!-- Mobile bottom nav -->
+  <nav aria-label='মোবাইল মেনু' class='sb-bottomnav'>
+    <a expr:href='data:blog.homepageUrl'><span class='sb-bn-ic'>🏠</span>হোম</a>
+    <button id='sb-bn-search' type='button'><span class='sb-bn-ic'>🔍</span>সার্চ</button>
+    <a href='/#sb-hero'><span class='sb-bn-ic'>⭐</span>শীর্ষ খবর</a>
+    <button id='sb-bn-menu' type='button'><span class='sb-bn-ic'>☰</span>মেনু</button>
+    <button id='sb-bn-chat' type='button'><span class='sb-bn-ic'>💬</span>চ্যাট</button>
+  </nav>
+
+  <!-- Chat / support widget -->
+  <button aria-label='আমাদের মেসেজ পাঠান' id='sb-chat-btn' title='আমাদের মেসেজ পাঠান' type='button'>💬</button>
+  <div aria-label='সাপোর্ট চ্যাট' id='sb-chat-panel'></div>
+
+  <div id='sb-progress'></div>
+  <button aria-label='উপরে যান' id='sb-top-btn' title='উপরে যান' type='button'>↑</button>
+  <script>/*<![CDATA[*/
+  (function(){
+    var btn=document.getElementById('sb-theme-toggle');
+    function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark'; if(btn) btn.textContent=d?'☀️':'🌙';}
+    paint();
+    if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('sb-theme',cur);}catch(e){} paint();});}
+    var topBtn=document.getElementById('sb-top-btn'), prog=document.getElementById('sb-progress');
+    window.addEventListener('scroll',function(){var y=window.scrollY||0; if(topBtn) topBtn.style.display=y>500?'block':'none'; if(prog){var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.width=(h>0?(y/h*100):0)+'%';}},{passive:true});
+    if(topBtn){topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+
+    // Hero image fallback: if a hero card has no/broken image (firstImageUrl empty), fill it from the Blogger feed (media$thumbnail, else first img in content) - same logic as category sections
+    var heroCards=document.querySelectorAll('#sb-hero .post-card');
+    if(heroCards.length){
+      var need=[];
+      heroCards.forEach(function(card){
+        var img=card.querySelector('.post-card-media img');
+        if(!img || !img.getAttribute('src')){ need.push(card); }
+      });
+      if(need.length){
+        fetch('/feeds/posts/default?alt=json&max-results=10').then(function(r){return r.json();}).then(function(data){
+          var entries=(data.feed&&data.feed.entry)||[]; var byLink={};
+          entries.forEach(function(e){
+            var href=''; (e.link||[]).forEach(function(l){ if(l.rel==='alternate') href=l.href; });
+            var t='';
+            if(e.media$thumbnail&&e.media$thumbnail.url){ t=e.media$thumbnail.url.replace(/\/s[0-9]+(-c)?\//,'/s640/'); }
+            else { var html=(e.content&&e.content.$t)||''; var m=html.match(/<img[^>]+src=["']([^"']+)["']/); if(m) t=m[1]; }
+            if(href&&t) byLink[href]=t;
+          });
+          need.forEach(function(card){
+            var a=card.querySelector('h2 a'); if(!a) return;
+            var t=byLink[a.href]; if(!t) return;
+            var media=document.createElement('a'); media.className='post-card-media'; media.href=a.href;
+            var im=document.createElement('img'); im.src=t; im.alt=''; im.loading='lazy';
+            media.appendChild(im); card.insertBefore(media, card.firstChild);
+          });
+        }).catch(function(){});
+      }
+    }
+    var art=document.querySelector('article.post .post-body');
+    if(art){var url=encodeURIComponent(location.href), ttl=encodeURIComponent(document.title);
+      var bar=document.createElement('div'); bar.className='sb-share';
+      bar.innerHTML='<a href="https://www.facebook.com/sharer/sharer.php?u='+url+'" target="_blank" rel="noopener">Facebook-এ শেয়ার</a>'
+        +'<a href="https://wa.me/?text='+ttl+'%20'+url+'" target="_blank" rel="noopener">WhatsApp</a>'
+        +'<a href="https://t.me/share/url?url='+url+'&text='+ttl+'" target="_blank" rel="noopener">Telegram</a>';
+      var copy=document.createElement('button'); copy.type='button'; copy.textContent='লিংক কপি';
+      copy.addEventListener('click',function(){if(navigator.clipboard){navigator.clipboard.writeText(location.href); copy.textContent='কপি হয়েছে ✓';}});
+      bar.appendChild(copy); art.appendChild(bar);}
+  })();
+  /*]]>*/</script>
+
+  <script>/*<![CDATA[*/
+  (function(){
+    var W=(window.SHUJOG_CONFIG||{}).WORKER_URL||'';
+    var esc=function(t){var d=document.createElement('div'); d.textContent=t||''; return d.innerHTML;};
+
+    // ===== Drawer menu =====
+    var drawer=document.getElementById('sb-drawer'), overlay=document.getElementById('sb-drawer-overlay');
+    function openDrawer(){ if(drawer) drawer.classList.add('open'); if(overlay) overlay.classList.add('open'); }
+    function closeDrawer(){ if(drawer) drawer.classList.remove('open'); if(overlay) overlay.classList.remove('open'); }
+    ['sb-menu-btn','sb-nav-all','sb-bn-menu'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(e){ e.preventDefault(); openDrawer(); }); });
+    var dc=document.getElementById('sb-drawer-close'); if(dc) dc.addEventListener('click',closeDrawer);
+    if(overlay) overlay.addEventListener('click',closeDrawer);
+    if(drawer) drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',closeDrawer); });
+
+    // ===== Bottom nav: search =====
+    var bns=document.getElementById('sb-bn-search');
+    if(bns) bns.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(function(){ var i=document.getElementById('sb-search-input'); if(i) i.focus(); },350); });
+
+    // ===== Footer social (settings থেকে) =====
+    if(W){ fetch(W+'/api/settings').then(function(r){return r.json();}).then(function(d){ var st=(d&&d.settings)||{}; var map={'sb-soc-fb':st.facebook_url,'sb-soc-yt':st.youtube_url,'sb-soc-tg':st.telegram_url}; Object.keys(map).forEach(function(id){ var a=document.getElementById(id); if(a&&map[id]){ a.href=map[id]; a.classList.add('show'); } }); }).catch(function(){}); }
+
+    // ===== সব post-card-এর ছবি fallback (label/search পেজসহ) =====
+    var allCards=document.querySelectorAll('.post-card');
+    var needAll=[];
+    allCards.forEach(function(card){ var img=card.querySelector('.post-card-media img'); if(!img||!img.getAttribute('src')) needAll.push(card); });
+    if(needAll.length){
+      fetch('/feeds/posts/default?alt=json&max-results=25').then(function(r){return r.json();}).then(function(data){
+        var entries=(data.feed&&data.feed.entry)||[]; var byLink={};
+        entries.forEach(function(e){ var href=''; (e.link||[]).forEach(function(l){ if(l.rel==='alternate') href=l.href; }); var t='';
+          if(e.media$thumbnail&&e.media$thumbnail.url){ t=e.media$thumbnail.url.replace(/\/s[0-9]+(-c)?\//,'/s640/'); }
+          else { var html=(e.content&&e.content.$t)||''; var m=html.match(/<img[^>]+src=["']([^"']+)["']/); if(m) t=m[1]; }
+          if(href&&t) byLink[href]=t; });
+        needAll.forEach(function(card){ var a=card.querySelector('h2 a'); if(!a) return; var t=byLink[a.href]; if(!t) return;
+          var media=document.createElement('a'); media.className='post-card-media'; media.href=a.href;
+          var im=document.createElement('img'); im.src=t; im.alt=''; im.loading='lazy'; media.appendChild(im); card.insertBefore(media,card.firstChild); });
+      }).catch(function(){});
+    }
+
+    // ===== Comments (পোস্ট পেজে) =====
+    var cbox=document.getElementById('sb-comments');
+    if(cbox&&W){
+      var postId=cbox.getAttribute('data-post-id')||location.pathname;
+      var postUrl=cbox.getAttribute('data-post-url')||location.href;
+      cbox.innerHTML='<div class="sb-c"><h3>💬 মন্তব্য</h3><div class="sb-list">লোড হচ্ছে…</div>'
+        +'<form class="sb-cform"><input name="name" required maxlength="80" placeholder="তোমার নাম *"/>'
+        +'<input name="email" type="email" maxlength="120" placeholder="ইমেইল (ঐচ্ছিক, প্রকাশ হবে না)"/>'
+        +'<textarea name="body" required maxlength="2000" rows="3" placeholder="তোমার মন্তব্য লেখো… *"></textarea>'
+        +'<button type="submit">কমেন্ট পাঠাও</button><p class="sb-cmsg"></p></form></div>';
+      var listEl=cbox.querySelector('.sb-list');
+      function loadComments(){
+        fetch(W+'/api/comments?post_id='+encodeURIComponent(postId)).then(function(r){return r.json();}).then(function(d){
+          if(!d.comments||!d.comments.length){ listEl.innerHTML='<p>এখনো কোনো কমেন্ট নেই — প্রথম কমেন্টটা তুমিই করো!</p>'; return; }
+          listEl.innerHTML=d.comments.map(function(c){ return '<div class="sb-item"><b>'+esc(c.name)+'</b> '+(c.is_admin_reply?'<span class="sb-admin">✓ Official</span> ':'')+'<span class="sb-meta">'+esc((c.created_at||'').slice(0,10))+'</span><div>'+esc(c.body)+'</div></div>'; }).join('');
+        }).catch(function(){ listEl.textContent='কমেন্ট লোড করা যায়নি।'; });
+      }
+      cbox.querySelector('.sb-cform').addEventListener('submit',function(e){ e.preventDefault(); var f=e.target, msg=cbox.querySelector('.sb-cmsg'); msg.textContent='পাঠানো হচ্ছে…';
+        fetch(W+'/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({post_id:postId,post_url:postUrl,name:f.name.value,email:f.email.value,body:f.body.value})})
+        .then(function(r){return r.json();}).then(function(d){ msg.textContent=d.message||d.error||''; if(d.ok){ f.reset(); loadComments(); } }).catch(function(){ msg.textContent='পাঠানো যায়নি, আবার চেষ্টা করো।'; });
+      });
+      loadComments();
+    }
+
+    // ===== Chat / Support widget =====
+    var chatBtn=document.getElementById('sb-chat-btn'), panel=document.getElementById('sb-chat-panel');
+    if(chatBtn&&panel&&W){
+      var user=null; try{ user=JSON.parse(localStorage.getItem('sb_chat_user')||'null'); }catch(e){}
+      var myTickets=[]; try{ myTickets=JSON.parse(localStorage.getItem('sb_my_tickets')||'[]'); }catch(e){}
+      function saveTickets(){ try{ localStorage.setItem('sb_my_tickets',JSON.stringify(myTickets)); }catch(e){} }
+      function renderIdentity(){
+        panel.innerHTML='<h3>💬 আমাদের সাথে কথা বলো</h3><p class="sb-chat-meta">আগে তোমার নাম আর ইমেইল দাও — তাহলে রিকোয়েস্ট পাঠাতে পারবে, আর আমাদের উত্তর এখানেই দেখতে পারবে।</p>'
+          +'<form id="sb-id-form"><input id="sb-id-name" required placeholder="তোমার নাম *"/><input id="sb-id-email" type="email" required placeholder="তোমার ইমেইল *"/><button class="sb-send" type="submit">শুরু করো →</button><p class="sb-chat-meta" id="sb-id-msg"></p></form>';
+        document.getElementById('sb-id-form').addEventListener('submit',function(e){ e.preventDefault();
+          user={name:document.getElementById('sb-id-name').value.trim(), email:document.getElementById('sb-id-email').value.trim()};
+          try{ localStorage.setItem('sb_chat_user',JSON.stringify(user)); }catch(err){}
+          fetch(W+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:user.email,name:user.name})}).catch(function(){});
+          renderMain('new');
+        });
+      }
+      function renderMain(tab){
+        panel.innerHTML='<h3>💬 হ্যালো, '+esc(user.name)+'</h3>'
+          +'<div class="sb-chat-tabs"><button type="button" id="sb-tab-new" class="'+(tab==='new'?'active':'')+'">নতুন রিকোয়েস্ট</button><button type="button" id="sb-tab-mine" class="'+(tab==='mine'?'active':'')+'">আমার রিকোয়েস্ট ('+myTickets.length+')</button></div>'
+          +'<div id="sb-chat-body"></div>'
+          +'<p class="sb-chat-meta">অন্য ইমেইল ব্যবহার করতে <a href="javascript:void(0)" id="sb-id-reset">এখানে চাপ দাও</a></p>';
+        document.getElementById('sb-tab-new').addEventListener('click',function(){ renderMain('new'); });
+        document.getElementById('sb-tab-mine').addEventListener('click',function(){ renderMain('mine'); });
+        document.getElementById('sb-id-reset').addEventListener('click',function(){ user=null; try{ localStorage.removeItem('sb_chat_user'); }catch(e){} renderIdentity(); });
+        var body=document.getElementById('sb-chat-body');
+        if(tab==='new'){
+          body.innerHTML='<form id="sb-req-form"><input id="sb-req-subject" required maxlength="150" placeholder="বিষয় / টাইটেল *"/><textarea id="sb-req-q" required rows="4" maxlength="3000" placeholder="বিস্তারিত লেখো — কী জানতে চাও বা কী সাহায্য লাগবে *"></textarea><button class="sb-send" type="submit">রিকোয়েস্ট পাঠাও</button><p class="sb-chat-meta" id="sb-req-msg"></p></form>';
+          document.getElementById('sb-req-form').addEventListener('submit',function(e){ e.preventDefault(); var msg=document.getElementById('sb-req-msg'); msg.textContent='পাঠানো হচ্ছে…';
+            fetch(W+'/api/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_name:user.name,contact:user.email,subject:document.getElementById('sb-req-subject').value,question:document.getElementById('sb-req-q').value,post_url:location.href,post_id:location.pathname})})
+            .then(function(r){return r.json();}).then(function(d){ if(d.ok&&d.ticket){ myTickets.unshift(d.ticket.id); saveTickets(); msg.textContent='✅ পাঠানো হয়েছে! Ticket #'+d.ticket.id+' — উত্তর এলে "আমার রিকোয়েস্ট"-এ দেখতে পারবে।'; e.target.reset(); } else { msg.textContent=d.error||'ত্রুটি হয়েছে'; } })
+            .catch(function(){ msg.textContent='পাঠানো যায়নি, আবার চেষ্টা করো।'; });
+          });
+        } else {
+          if(!myTickets.length){ body.innerHTML='<p class="sb-chat-meta">এখনো কোনো রিকোয়েস্ট পাঠাওনি।</p>'; return; }
+          body.innerHTML='<div id="sb-my-list">লোড হচ্ছে…</div>';
+          var listEl=document.getElementById('sb-my-list'); listEl.innerHTML='';
+          myTickets.forEach(function(id){
+            fetch(W+'/api/support/thread?ticket_id='+id).then(function(r){return r.json();}).then(function(d){
+              if(!d.ok) return;
+              var item=document.createElement('div'); item.className='sb-ticket-item';
+              item.innerHTML='<b>#'+d.ticket.id+' — '+esc(d.ticket.subject||'রিকোয়েস্ট')+'</b><div class="sb-chat-meta">'+esc(d.ticket.status||'')+' · '+esc((d.ticket.created_at||'').slice(0,10))+'</div><div class="sb-thread"></div>'
+                +'<form class="sb-follow"><input placeholder="আরো কিছু লিখতে চাইলে…" maxlength="2000"/><button class="sb-send" type="submit" style="margin-top:4px">পাঠাও</button></form>';
+              var th=item.querySelector('.sb-thread');
+              th.innerHTML=(d.replies||[]).map(function(r){ return '<div class="sb-reply'+(r.author==='admin'?' admin':'')+'"><b>'+(r.author==='admin'?'সুযোগ বার্তা (Admin)':'তুমি')+':</b> '+esc(r.body)+'</div>'; }).join('');
+              item.querySelector('.sb-follow').addEventListener('submit',function(e){ e.preventDefault(); var inp=e.target.querySelector('input'); if(!inp.value.trim()) return;
+                fetch(W+'/api/support/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket_id:id,body:inp.value})}).then(function(){ renderMain('mine'); }).catch(function(){}); });
+              listEl.appendChild(item);
+            }).catch(function(){});
+          });
+        }
+      }
+      function toggleChat(force){
+        var open=panel.classList.contains('open');
+        var show=typeof force==='boolean'?force:!open;
+        panel.classList.toggle('open',show);
+        if(show){ if(user) renderMain('new'); else renderIdentity(); }
+      }
+      chatBtn.addEventListener('click',function(){ toggleChat(); });
+      var bnc=document.getElementById('sb-bn-chat'); if(bnc) bnc.addEventListener('click',function(){ toggleChat(true); });
+    }
+  })();
+  /*]]>*/</script>
+</body>
+</html>
