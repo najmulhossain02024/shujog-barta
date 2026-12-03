@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সুযোগ বার্তা — Admin Panel</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><strong>📰 সুযোগ বার্তা — Admin Panel</strong><button id="logout" class="secondary hidden">Logout</button></header>
+<main>
+  <!-- Login: Worker URL + ADMIN_TOKEN (browser localStorage-এ থাকে, সার্ভারে পাঠানো হয় Bearer header-এ) -->
+  <section id="login" class="card">
+    <h2>লগইন</h2>
+    <label>Worker API URL</label><input id="apiUrl" placeholder="https://shujog-barta-api.xxx.workers.dev">
+    <label>Admin Token</label><input id="token" type="password" placeholder="ADMIN_TOKEN (wrangler secret)">
+    <button id="loginBtn">প্রবেশ করো</button><p id="loginMsg"></p>
+  </section>
+
+  <section id="panel" class="hidden">
+    <nav class="tabs">
+      <button data-tab="dash" class="active">ড্যাশবোর্ড</button>
+      <button data-tab="comments">কমেন্ট মডারেশন</button>
+      <button data-tab="tickets">সাপোর্ট / রিকোয়েস্ট</button>
+      <button data-tab="settings">সাইট সেটিংস</button>
+      <button data-tab="subs">সাবস্ক্রাইবার</button>
+    </nav>
+
+    <div id="tab-dash" class="card"><h3>ওভারভিউ</h3><div class="grid" id="stats"></div>
+      <p class="meta">Views / Traffic দেখতে: <a href="https://analytics.google.com" target="_blank" rel="noopener">Google Analytics 4</a> · পোস্ট লিখতে: Blogger Dashboard</p></div>
+
+    <div id="tab-comments" class="card hidden"><h3>কমেন্ট</h3>
+      <select id="commentStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="hidden">Hidden</option><option value="spam">Spam</option></select>
+      <div id="commentList"></div></div>
+
+    <div id="tab-tickets" class="card hidden"><h3>ইউজার রিকোয়েস্ট / সাপোর্ট টিকেট</h3>
+      <select id="ticketStatus"><option value="open">Open</option><option value="answered">Answered</option><option value="closed">Closed</option></select>
+      <div id="ticketList"></div></div>
+
+    <div id="tab-settings" class="card hidden"><h3>সাইট সেটিংস (পরিবর্তন করলে সাইটে Worker থেকে লাইভ আপডেট হবে)</h3>
+      <form id="settingsForm"></form><button id="saveSettings">সেটিংস সেভ করো</button><p id="settingsMsg"></p></div>
+
+    <div id="tab-subs" class="card hidden"><h3>সাবস্ক্রাইবার</h3><div id="subList"></div></div>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
